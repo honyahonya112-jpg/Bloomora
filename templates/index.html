@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<style>
+    .hero {
+        position: relative;
+        min-height: 620px;
+        display: flex;
+        align-items: center;
+        background: linear-gradient(135deg, #fde8ec 0%, #fbdde3 100%);
+        overflow: hidden;
+    }
+
+    .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(62%, 860px);
+        background: url("{{ url_for('static', filename='images/hero-bouquet.png') }}") no-repeat right bottom / cover;
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 28%);
+        mask-image: linear-gradient(to right, transparent 0%, #000 28%);
+    }
+
+    .hero-inner {
+        position: relative;
+        z-index: 2;
+        display: block;
+        padding-top: 60px;
+        padding-bottom: 90px;
+    }
+
+    .hero-text {
+        max-width: 470px;
+    }
+
+    @media (max-width: 900px) {
+        .hero {
+            min-height: 560px;
+        }
+        .hero::before {
+            width: 100%;
+            opacity: 0.4;
+            -webkit-mask-image: none;
+            mask-image: none;
+        }
+    }
+</style>
+
+<section class="hero">
+    <div class="container hero-inner">
+        <div class="hero-text">
+            <p class="eyebrow">FRESH FLOWERS, BRIGHTER DAYS</p>
+            <h1>Flowers for Every Special Moment <i class="fa-regular fa-heart heart"></i></h1>
+            <p class="hero-desc">Beautiful bouquets, fresh flowers, and thoughtful gifts for your loved ones.</p>
+            <a href="{{ url_for('shop') }}" class="btn btn-primary">Shop Now <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <h2>Popular Bouquets</h2>
+            <a href="{{ url_for('shop') }}" class="view-all">View All <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="grid grid-3">
+            {% for p in products %}
+            <div class="card" data-id="{{ p.id }}" data-name="{{ p.name }}" data-price="{{ p.price }}" data-image="{{ p.image }}">
+                <div class="card-img">
+                    <img src="{{ url_for('static', filename='images/' ~ p.image) }}" alt="{{ p.name }}">
+                </div>
+                <div class="card-body">
+                    <h3>{{ p.name }}</h3>
+                    <p class="price">${{ '%.2f'|format(p.price) }}</p>
+                    <div class="card-bottom">
+                        <span class="rating"><span class="stars">{{ p.rating|stars }}</span> ({{ p.reviews }})</span>
+                        <button class="add-btn" aria-label="Add to cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="tagline">
+    <p class="script">Fresh Flowers, Happy People <i class="fa-regular fa-heart"></i></p>
+</section>
+
+{% endblock %}

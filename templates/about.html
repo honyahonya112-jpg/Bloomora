@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}About{% endblock %}
+
+{% block content %}
+
+<section class="page-head">
+    <div class="container">
+        <h1>About Us</h1>
+        <p>Fresh flowers, made with love.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container about-grid">
+        <div class="about-image">
+            <img src="{{ url_for('static', filename='images/mixed-bouquet.jpg') }}" alt="Mixed bouquet">
+        </div>
+        <div class="about-text">
+            <h2>Our Story</h2>
+            <p>Bloomora started with a simple idea: flowers make every day brighter. We create beautiful bouquets using fresh flowers for birthdays, weddings, thank-yous, and every special moment in between.</p>
+            <p>Every bouquet is arranged by hand and delivered with care, so your loved ones receive nature's beauty at its best.</p>
+
+            <div class="about-features">
+                <div class="feature"><i class="fa-solid fa-seedling"></i><span>Always fresh</span></div>
+                <div class="feature"><i class="fa-solid fa-truck-fast"></i><span>Fast delivery</span></div>
+                <div class="feature"><i class="fa-regular fa-heart"></i><span>Made with love</span></div>
+            </div>
+
+            <a href="{{ url_for('shop') }}" class="btn btn-primary">Browse Bouquets <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

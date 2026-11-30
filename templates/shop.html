@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Shop{% endblock %}
+
+{% block content %}
+
+<section class="page-head">
+    <div class="container">
+        <h1>Shop</h1>
+        <p>Find the perfect bouquet for any occasion.</p>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="All">All</button>
+            <button class="filter-btn" data-filter="Roses">Roses</button>
+            <button class="filter-btn" data-filter="Tulips">Tulips</button>
+            <button class="filter-btn" data-filter="Sunflowers">Sunflowers</button>
+            <button class="filter-btn" data-filter="Mixed">Mixed</button>
+        </div>
+    </div>
+</section>
+
+<section class="section shop-section">
+    <div class="container">
+        <div class="grid grid-4" id="product-grid">
+            {% for p in products %}
+            <div class="card" data-id="{{ p.id }}" data-name="{{ p.name }}" data-price="{{ p.price }}" data-image="{{ p.image }}" data-category="{{ p.category }}">
+                <div class="card-img">
+                    <img src="{{ url_for('static', filename='images/' ~ p.image) }}" alt="{{ p.name }}">
+                </div>
+                <div class="card-body">
+                    <h3>{{ p.name }}</h3>
+                    <p class="price">${{ '%.2f'|format(p.price) }}</p>
+                    <div class="card-bottom">
+                        <span class="rating"><span class="stars">{{ p.rating|stars }}</span> ({{ p.reviews }})</span>
+                        <button class="add-btn" aria-label="Add to cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <p class="no-results" id="no-results">No flowers found. Try another search.</p>
+    </div>
+</section>
+
+<section class="tagline">
+    <p class="script">Nature's beauty, delivered to you. <i class="fa-regular fa-heart"></i></p>
+</section>
+
+{% endblock %}
